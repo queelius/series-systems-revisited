@@ -14,7 +14,9 @@ A plain list in place of an `renv.lock`. The default run needs only base R.
 | algebraic.dist, algebraic.mle | 1.0.0, 2.0.2 | needed by maskedcauses |
 | numDeriv, mvtnorm, generics, R6, MASS | 2016.8-1.1, 1.3-6, 0.1.4, 2.6.1, 7.3-60.0.1 | needed by maskedcauses |
 
-All of the packages are on CRAN. The figures use the Inter font when the machine has it.
+All of the packages are on CRAN, some of these versions in its archive by now. `make check` also passed on
+2026-12-23 with the newer algebraic.mle 2.0.3, likelihood.model 1.0.2, dist.structure 0.5.1 and mvtnorm 1.5-0,
+and with boot 1.3-30. The figures use the Inter font when the machine has it.
 
 ## The 2023 runs
 

@@ -21,6 +21,10 @@ The sample-size files were later removed from it and come from commit `1f0a419`.
 Settings in bold were run but are not in the paper's figures. The last part of a file name is the
 machine that ran it.
 
+Not copied: two further studies, which vary the shape or the scale of component 3 (see item 9 of
+`ERRATA.md`), two small files of sample-size trials with n up to 5000, and older trial runs. All of them are
+in the paper's repository at commit `1f0a419`.
+
 The figure files behind the paper are these files with two things removed: the rows with a failed
 interval, and the settings in bold. That was checked row by row against the paper's `data-p.csv`
 (2,532 rows), `data-tau.csv` (3,731) and `data-n.csv` (3,510).
