@@ -1,8 +1,11 @@
 # Turns the raw output in work/ into the compact files in results/ that analysis/rerun.R reads.
 
 load_raw <- function(what, id) {
-  files <- Sys.glob(sprintf("work/%s_%02d_*.rds", what, id))                 # names end in the first data set, zero-padded
-  out <- do.call(c, lapply(files, readRDS)); names(out) <- seq_along(out); bad <- sapply(out, is.character)
+  files <- Sys.glob(sprintf("work/%s_%02d_*.rds", what, id)); out <- lapply(files, readRDS)
+  first <- as.integer(sub(".*_(\\d+)\\.rds", "\\1", files))                 # a name ends in the number of its first data set
+  number <- unlist(Map(function(x, from) seq(from, length.out = length(x)), out, first))
+  if (anyDuplicated(number)) stop("two files in work/ hold the same data sets: ", what, ", setting ", id)
+  out <- do.call(c, out); names(out) <- number; bad <- sapply(out, is.character)
   if (any(bad)) warning(sum(bad), " data sets failed in setting ", id); out[!bad]
 }
 # One block of rows per data set; f turns one result into a matrix (or a vector, for a single row)

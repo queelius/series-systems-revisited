@@ -35,7 +35,8 @@ study_intervals <- function(D, s) {
 
 for (i in ids) {
   s <- settings[settings$id == i, ]; tau <- system_quantile(s$q, theta); began <- proc.time()[3]
-  file <- sprintf("work/%s_%02d_%05d.rds", what, i, reps[1]); if (file.exists(file)) next
+  file <- sprintf("work/%s_%02d_%05d.rds", what, i, reps[1])
+  if (file.exists(file) && length(readRDS(file)) >= length(reps)) next                # a shorter trial run is redone
   out <- parallel::mclapply(reps, function(r) {
     set.seed(1e6*i + r); D <- simulate_masked(s$n, s$p, tau, theta)
     tryCatch(switch(what, fits = study_fits, intervals = study_intervals, starts = study_starts)(D, s), error = function(e) conditionMessage(e))
