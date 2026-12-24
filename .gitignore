@@ -1,0 +1,6 @@
+work
+rebuild/
+*.o
+*.so
+*.dll
+Rplots.pdf

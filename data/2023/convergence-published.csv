@@ -1,0 +1,14 @@
+sweep,value,plotted
+masking,0.1,1
+masking,0.25,0.9883
+masking,0.4,0.9517
+masking,0.55,0.9006
+masking,0.7,0.8786
+censoring,0.6,0.8501
+censoring,0.7125,0.9478
+censoring,0.9,1
+censoring,1,1
+samplesize,50,0.8740
+samplesize,100,0.9888
+samplesize,250,1
+samplesize,500,1
