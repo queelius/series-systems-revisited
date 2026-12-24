@@ -59,7 +59,7 @@ draw("coverage-masking", 440, function() {
     lines(s$value, s$coverage, col = col, lwd = 2); bars(s$value, s$low, s$high, col); dots(s$value, s$coverage, col, open = !s$reported)
     text(xl[2], end, sprintf("%s, %s", k, pct(end)), col = ink, pos = 4, offset = .35) }
   heading(440, "Coverage falls with masking; two settings were not reported",
-          "Share of 95% bootstrap intervals that contain the truth, 2023 runs, n = 90. Bars: 95% error.")
+          "Share of 95% intervals that contain the truth, 2023 runs, failed intervals left out. Bars: 95% error.")
 })
 
 # ---- (b) The convergence panel as published and as logged --------------------------------------
@@ -116,6 +116,6 @@ draw("three-intervals", 590, function() {
     for (i in 1:3) { s <- at[at$method == names(method_col)[i], ]; s <- s[order(s$value), ]; at_x <- x + c(-.09, 0, .09)[i]; col <- method_col[[i]]
       lines(at_x, s$coverage, col = col, lwd = 2); bars(at_x, s$coverage - 1.96*s$se, s$coverage + 1.96*s$se, col); dots(at_x, s$coverage, col, open = !s$reported, cex = 1.05) }
   }
-  heading(590, "Likelihood intervals hold 95% where the 2023 bootstrap falls short", "Share of 95% intervals that contain the truth. Rerun; a failed interval counts as a miss.",
+  heading(590, "Likelihood intervals reach 95%, but many have no upper limit", "Share of 95% intervals that contain the truth. Rerun; a failed interval counts as a miss.",
           c("BCa as in 2023", "BCa, second start", "Profile likelihood", "not reported in 2023"), c(method_col, soft), c(FALSE, FALSE, FALSE, TRUE), c(14, 160, 320, 490), c(TRUE, TRUE, TRUE, FALSE))
 })
