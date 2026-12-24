@@ -13,10 +13,11 @@ Monte Carlo standard error.
 - **The likelihood is right.** Three separate implementations agree on it: this folder's R version, its
   C version and the CRAN package maskedcauses (`make check`). Under Conditions 1 to 3 the masking
   probabilities do drop out.
-- **The coverage and estimate figures come from the saved runs, and the runs can be repeated.** The
-  paper's figure files are the saved runs with the rows and settings listed in items 9 and 10 left out. A
-  rerun of the 2023 recipe agrees with them: 29 of 34 mean coverages are within two standard errors. The largest gap is at p = 0.7, where
-  the rerun is lower by 0.03, and its cause was not found (`results/rerun_against_2023.csv`).
+- **The coverage and estimate figures come from the saved runs, and the runs can be repeated.** The paper's
+  figure files are the saved runs with the rows and settings listed in items 9 and 10 left out. A rerun of
+  the 2023 recipe agrees with them: 29 of 34 mean coverages are within two standard errors. The largest gap
+  is at p = 0.7, where the rerun is lower by 0.03, and its cause was not found
+  (`results/rerun_against_2023.csv`).
 - **Intervals for the scales are close to 95%** when masking is light to moderate: 0.943 to 0.952 at
   p = 0.1 to 0.4, and 0.944 to 0.949 at n = 100 to 500.
 - **The trends are right.** More masking and more censoring make estimates less precise and lower the
@@ -50,8 +51,9 @@ Monte Carlo standard error.
   sample sizes"), the coverage paragraphs of all three scenarios, conclusion.
 - **What is right:** mean coverage of the shapes is 0.847 to 0.941. It is below 0.95 by more than Monte
   Carlo error in every reported setting. Of the 65 plotted shape points, 57 exclude 0.95, and so do 14
-  of the 65 scale points. The paper says openly that it accepts anything above 90%, but that is a lower
-  bar, not correct specification. 25 of the 130 points are below 90% too.
+  of the 65 scale points. The paper says openly that it accepts anything above 90%, and that the shapes fall
+  below that for p > 0.4. But 90% is a lower bar, not correct specification, and 25 of the 130 points are
+  below it. The abstract and conclusion carry no such limit.
 - There are **two separate problems**:
   - *Heavy masking.* The refits of the bootstrap start at the estimate. When the likelihood is flat
     they do not move, and the interval collapses. At p = 0.7, 5.6% of the shape intervals and 5.9% of
@@ -61,12 +63,16 @@ Monte Carlo standard error.
 - **Evidence:** `results/2023_coverage.csv`, `results/2023_intervals.csv`,
   `figures/collapsed-interval.png`. In the rerun at p = 0.7, with failed intervals counted as misses, the
   2023 recipe covers 0.773 for shapes and 0.823 for scales. Giving every fit a second start raises this to
-  0.908 and 0.935. Profile-likelihood intervals cover 0.981 and 0.962, and 62% of them have no upper limit
+  0.908 and 0.935. Profile-likelihood intervals cover 0.981 and 0.962, but 62% of them have no upper limit, and
+  such an interval for a shape is nearly always the whole range from 0 to infinity
   (`results/rerun_coverage.csv`, `figures/three-intervals.png`). At p = 0.1 the second start changes
   nothing (0.912 for shapes), and the profile intervals cover 0.952.
 - **Does a conclusion change?** Yes. The claim should be limited to the scales under light to moderate
   masking. Comparing likelihood-ratio and bootstrap intervals for censored Weibull data is not new: see
-  Jeng and Meeker (2000), *Technometrics* 42.
+  Jeng and Meeker (2000), *Technometrics* 42(2), 135-148. They study a single Weibull distribution and the
+  parametric bootstrap, and find that likelihood-ratio intervals do well down to 20 or 30 expected failures
+  and that a bootstrap calibration of them does well with fewer. So the result here is about this bootstrap
+  recipe, not about the bootstrap in general.
 
 ### 3. Scale coverage at p = 0.7 is not "over 90%"
 
@@ -92,16 +98,18 @@ Monte Carlo standard error.
 
 ### 5. Hitting the iteration cap is not a sign that parameters cannot be identified
 
-- **Where:** "Identifiability and Convergence Issues", and each "Convergence Rate" paragraph.
+- **Where:** "Identifiability and Convergence Issues", "Performance Metrics" (a rate below 95% is taken as
+  evidence that the estimator is not reliable), and each "Convergence Rate" paragraph.
 - **It says:** failure to converge within the cap "is interpreted as evidence" of identifiability
   problems or flat regions.
 - **What is right:** given 5,000 iterations, all 34,000 fits in the rerun converge. The cap measures
-  slowness. The real problem is different and was not reported: for many data sets a component has **no
-  finite estimate**, because leaving it out fits as well (log-likelihood lower by less than 0.01). That happens in 44% (1.1)
-  of data sets at p = 0.7, 21% (0.9) at p = 0.55, 7% (0.6) at p = 0.4, 10% (0.7) at n = 50 and 4% (0.5) at
-  q = 0.6. It is *more* common among fits that converged (47% at p = 0.7) than among fits that hit the
-  cap (25%). Without any censoring the likelihood can even be infinite. That is rare in the paper's
-  setting (0.24% of data sets at n = 90, p = 0.215) but usual at p = 0.7.
+  slowness. The real problem is different. The paper mentions flat likelihood regions in general terms, but
+  not this: for many data sets a component has **no finite estimate**, because leaving it out fits as well
+  (log-likelihood lower by less than 0.01). That happens in 44% (1.1) of data sets at p = 0.7, 21% (0.9) at
+  p = 0.55, 7% (0.6) at p = 0.4, 10% (0.7) at n = 50 and 4% (0.5) at q = 0.6. It is *more* common among fits
+  that converged (47% at p = 0.7) than among fits that hit the cap (25%). Without any censoring the
+  likelihood can even be infinite. That is rare in the paper's setting (0.24% of data sets at n = 90, p =
+  0.215) but usual at p = 0.7.
 - **Evidence:** `results/rerun_no_finite_estimate.csv`, `results/rerun_convergence.csv`,
   `results/claims.csv`.
 - **Does a conclusion change?** Yes. "Accurate and robust performance" does not hold under heavy
@@ -134,8 +142,8 @@ Monte Carlo standard error.
 
 ### 8. Three statements about Weibull systems
 
-- **"If k > 1, the lifetime distribution is fat-tailed"** (Weibull section). It should be k < 1, as the
-  paper's own footnote says.
+- **For a shape k > 1 "the lifetime distribution [...] is fat-tailed"** (Weibull section). It should be
+  k < 1, as the paper's own footnote says.
 - **A well-designed system "implies the shape parameters are homogenous"** (homogeneous shapes section).
   It does not. Components with shapes 1.2, 1.5 and 2.0 can be balanced so that the largest mean life and
   the largest chance of being the cause are each 1.18 times the smallest. The paper's own system has
@@ -154,7 +162,7 @@ Monte Carlo standard error.
 
 - **Where:** the three scenarios. The paper states its ranges correctly but does not say that more was
   run.
-- **What was run:**
+- **What was run in these three studies:**
 
   | Setting | Coverage, shapes | Coverage, scales | Failed intervals |
   |---|---:|---:|---:|
@@ -166,9 +174,19 @@ Monte Carlo standard error.
   | n = 750 | none | none | 144 of 144 |
   | n = 1000 | too few | too few | 829 of 859 |
 
-- **Evidence:** `data/2023/`, `results/2023_coverage.csv`, `figures/coverage-masking.png`.
+- **Two more studies** were run and are not in the paper's results. At n = 100, p = 0.215 and q = 0.825 they
+  vary the shape of component 3 from 0.1 to 1.9 (6,765 data sets) and its scale from 250 to 1,750 (2,824 data
+  sets). "Future Work" mentions "some preliminary investigation" and says that the estimator "was quite
+  sensitive to deviations in system design". The coverage in these files does not show that. Leaving out
+  failed intervals, it is 0.868 to 0.924 for the shapes and 0.929 to 0.950 for the scales, against 0.918 and
+  0.949 in the paper's own system at n = 100. The data are not copied here.
+- **Evidence:** `data/2023/`, `results/2023_coverage.csv`, `figures/coverage-masking.png`. The two further
+  studies are in the paper's repository at commit `1f0a419`, in `results/5_system_shape3` and
+  `results/5_system_scale3`.
 - **Does a conclusion change?** Nothing inside the reported ranges does. The general claims ("robust",
-  "good overall performance") look weaker, because the omitted settings at the hard end are the worst.
+  "good overall performance") look weaker, because the omitted settings at the hard end are the worst. For
+  coverage, the remark about system design is not supported. The estimates in the two further studies were
+  not checked.
 
 ### 10. Data sets that were left out
 
@@ -188,9 +206,9 @@ Monte Carlo standard error.
   (R >= 300).
 - **What was done:** the cap was 125 for the masking study and 100 for the censoring and sample-size
   studies. With 125 the rate at q = 0.7125 would have been about 0.956 and the sentence in item 1 would
-  hold. The number of bootstrap resamples is not given: it was 1,000 for masking and censoring and 500
-  for 97% of the sample-size rows. The number of data sets behind a point runs from 314 to 2,139, and no
-  Monte Carlo error is shown.
+  hold. The number of bootstrap resamples appears only in an example call in the appendix (B = 1000). It was
+  1,000 for masking and censoring, but 500 for 97% of the sample-size rows. The number of data sets behind a
+  point runs from 314 to 2,139, and no Monte Carlo error is shown.
 - **A side effect:** BCa needs more resamples than systems. With 500 resamples the 2023 version of the
   boot package failed at n = 750 and n = 1000, and at n = 500 the correction for skewness was close to
   zero. Newer versions of boot hide the failure (see `VERSIONS.md`).
@@ -216,8 +234,10 @@ Monte Carlo standard error.
   (1991) state what the paper calls Conditions 2 and 3; the paper cites this work only for the remark that
   masking is common in industry. Lin, Usher and Guess (1993) treat exact estimation for masked data. Usher
   (1996) has the Weibull case with censoring and confidence intervals, and already says that a component
-  needs at least two failures with a known cause. The 1988, 1993 and 1996 papers are in the paper's
-  bibliography file but are never cited.
+  needs at least two failures with a known cause. Guo, Niu and Szidarovszky (2013) give the same likelihood,
+  masked causes and suspended systems included, for components of any distribution. The first three
+  components of the paper's base system come from there, but the paper cites it only for the data and the
+  fitted values. The 1988, 1993 and 1996 papers are in the paper's bibliography file but are never cited.
 - **Evidence:** the bibliography file and the citations in `index.Rmd`. Usher's 1996 example is
   reproduced by `make check`.
 - **Does a conclusion change?** The list of contributions does. What remains is the simulation study of the
@@ -232,9 +252,11 @@ Monte Carlo standard error.
 - **Quantile function.** The printed `qwei_series` lacks parentheses around the numerator of the Newton
   step, and `tol` is never defined. As printed, the first step from t = 1 goes to -924.87 and the second
   gives `NaN`.
-- **Solver.** The printed call to `optim` leaves out `parscale`, which the simulations did use. Without
-  it, 86% to 100% of fits still report convergence, but 83% to 99.7% of those stop more than 0.1 short of the
-  best log-likelihood.
+- **Solver.** As printed it stops with an error: it passes the shapes and the scales as two arguments to a
+  log-likelihood and a score that take one, `theta`. Both of those also use a variable `lifetime` that is
+  never defined. The printed call to `optim` leaves out `parscale`, which the simulations did use. Without
+  it, 86% to 100% of fits still report convergence, but 83% to 99.7% of those stop more than 0.1 short of
+  the best log-likelihood.
 - **Plotting.** The listing keeps an unused argument `k = 100` but omits the trimming of item 12.
 - **Scripts.** The simulation scripts now in the repository are later rewrites with other rules. The ones
   that made the data were deleted on 2023-09-30 and are restored here in `original/`. None of them sets a
@@ -251,7 +273,8 @@ Monte Carlo standard error.
   -26% to +43% at n = 500, with the shapes nearly unchanged (`results/claims.csv`).
 - BCa section: the bias correction uses the share of resampled values below the estimate, not "the
   difference between the mean of the bootstrap distribution and the observed statistic".
-- State that the censoring time is fixed, or independent of the lifetimes. The simulations use a fixed time.
+- The likelihood section should state that the censoring time is fixed, or independent of the lifetimes.
+  Only the simulation section says that it is fixed.
 - "Component Cause of Failure": the proof treats three components with the first as the cause and ends
   with "Generalizing this result completes the proof". Write out the general step. That the cause is
   unique needs continuous lifetimes, not only a series structure.
