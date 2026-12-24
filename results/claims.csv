@@ -1,0 +1,25 @@
+"quantity","value","se"
+"circuit board example: log-likelihood",-2439.1,NA
+"circuit board example: log-likelihood with components 1 and 2 swapped",-2439.1,NA
+"printed qwei_series: value after the first step from t = 1",-924.87,NA
+"printed qwei_series: value after the second step",NA,NA
+"no masking, no censoring, n = 90: mean error of the shapes, percent",3.6622,0.29
+"no masking, no censoring, n = 360: mean error of the shapes, percent",0.9063,0.13
+"score for log shape 1 at the truth, per system: from censored systems",0.062944,NA
+"score for log shape 1 at the truth, per system: from failed systems",-0.064871,NA
+"no censoring, n = 90, p = 0.215: share of data sets with an infinite likelihood",0.0024,0.00035
+"no censoring, n = 30, p = 0.215: share of data sets with an infinite likelihood",0.19025,0.0062
+"no censoring, n = 90, p = 0.4: share of data sets with an infinite likelihood",0.23825,0.0067
+"no censoring, n = 90, p = 0.7: share of data sets with an infinite likelihood",0.9965,0.00093
+"the same, one data set: log-likelihood with one shape set to 1e+02",-613.4,NA
+"the same, one data set: log-likelihood with one shape set to 1e+04",-608.7,NA
+"the same, one data set: log-likelihood with one shape set to 1e+06",-604.1,NA
+"base system: largest over smallest mean life",1.151,NA
+"base system: largest over smallest chance of being the cause",1.3868,NA
+"shapes 1.2, 1.5, 2.0, balanced: largest over smallest mean life",1.1792,NA
+"shapes 1.2, 1.5, 2.0, balanced: largest over smallest chance of being the cause",1.1792,NA
+"condition 2 broken, n = 500: median estimate of scale 1 over the truth",1.4074,NA
+"condition 2 broken, n = 500: median estimate of scale 2 over the truth",0.7559,NA
+"condition 2 broken, n = 500: median estimate of scale 3 over the truth",1.4257,NA
+"condition 2 broken, n = 500: median estimate of scale 4 over the truth",0.74202,NA
+"condition 2 broken, n = 500: largest departure of a median shape from the truth, percent",2.7811,NA

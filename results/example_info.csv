@@ -1,0 +1,2 @@
+"data_set","component","truth","estimate","estimate_shape","estimate_2start","loss_without_component","known_failures","bca_2023_low","bca_2023_high","bca_2start_low","bca_2start_high","profile_low","profile_high","refits_2023_within_1pct","refits_2start_within_1pct","refits_missing_a_better_fit","study_ends_at"
+6,2,908.9458,5152.13694804242,6.25923370082108,6383.26646082778,0,0,5151.93076159112,5152.13877832892,403.840669193286,6383.26646237861,378.429430829348,Inf,0.998,0.591,0.196,377.709824077126
