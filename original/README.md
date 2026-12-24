@@ -4,8 +4,10 @@ These files are unmodified copies from the
 [paper's repository](https://github.com/queelius/reliability-estimation-in-series-systems). The scripts
 that made the saved data were deleted in commit `128e3cb` (2023-09-30). The copies here come from its
 parent, `1f0a419`. They are a record, not something to run as they stand: they need the 2023 package
-versions, set no seeds, and use every core of the machine. `rebuild-2023.sh` is new. It rebuilds the
-2023 environment and runs one data set.
+versions, set no seeds, and use every core of the machine.
+
+`rebuild-2023.sh` is new. It rebuilds the 2023 environment and runs one data set. It was adapted from a
+script that ran successfully in December 2026; this edited copy has not been run.
 
 | File here | Where it was | What it did |
 |---|---|---|
@@ -23,8 +25,10 @@ versions, set no seeds, and use every core of the machine. `rebuild-2023.sh` is 
 1. Simulate a data set and fit it, starting at the true parameter values.
 2. If the fit hit the iteration cap, throw the data set away and draw another.
 3. Refit B resamples, each started at the estimate from step 1.
-4. If any refit raised an error, throw the data set away and draw another.
-5. Compute BCa intervals. If the calculation failed, save the row with `NA` limits.
+4. If the bootstrap raised an error, throw the data set away and draw another. This rarely took effect.
+   The refits ran in parallel, where the boot package passes an error on as text, so one failed refit made
+   step 5 fail instead.
+5. Compute BCa intervals. If the calculation failed for any parameter, save the row with `NA` limits.
 
 The paper describes step 2. Steps 3 to 5, and what was done with the rows that failed, matter for reading
 the results. See `ERRATA.md`.
