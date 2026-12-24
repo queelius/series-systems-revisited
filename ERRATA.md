@@ -13,9 +13,9 @@ Monte Carlo standard error.
 - **The likelihood is right.** Three separate implementations agree on it: this folder's R version, its
   C version and the CRAN package maskedcauses (`make check`). Under Conditions 1 to 3 the masking
   probabilities do drop out.
-- **The saved results are real output of the 2023 scripts.** The paper's figure files are the saved
-  runs with the rows and settings listed in items 9 and 10 left out. A rerun of the 2023 recipe agrees
-  with them: 29 of 34 mean coverages are within two standard errors. The largest gap is at p = 0.7, where
+- **The coverage and estimate figures come from the saved runs, and the runs can be repeated.** The
+  paper's figure files are the saved runs with the rows and settings listed in items 9 and 10 left out. A
+  rerun of the 2023 recipe agrees with them: 29 of 34 mean coverages are within two standard errors. The largest gap is at p = 0.7, where
   the rerun is lower by 0.03, and its cause was not found (`results/rerun_against_2023.csv`).
 - **Intervals for the scales are close to 95%** when masking is light to moderate: 0.943 to 0.952 at
   p = 0.1 to 0.4, and 0.944 to 0.949 at n = 100 to 500.
@@ -65,8 +65,8 @@ Monte Carlo standard error.
   (`results/rerun_coverage.csv`, `figures/three-intervals.png`). At p = 0.1 the second start changes
   nothing (0.912 for shapes), and the profile intervals cover 0.952.
 - **Does a conclusion change?** Yes. The claim should be limited to the scales under light to moderate
-  masking. That likelihood-based intervals can do better than the bootstrap for censored Weibull data
-  was already known (Jeng and Meeker 2000, *Technometrics*).
+  masking. Comparing likelihood-ratio and bootstrap intervals for censored Weibull data is not new: see
+  Jeng and Meeker (2000), *Technometrics* 42.
 
 ### 3. Scale coverage at p = 0.7 is not "over 90%"
 
@@ -85,8 +85,8 @@ Monte Carlo standard error.
   are 5% to 10% above it, and the shapes 2% to 4%. The means are pulled up by a few very large
   estimates; the medians at q = 0.6 are 8% to 11% *below* the truth. Censoring is not the source of the
   bias, though it makes it larger. With no masking and no censoring at all, the shapes are still about
-  4% high at n = 90 and 1% at n = 360. This is the ordinary small-sample bias of the Weibull fit. At the true values,
-  censored and failed systems pull the estimates equally hard in opposite directions.
+  4% high at n = 90 and 1% at n = 360. This is the ordinary small-sample bias of the Weibull fit. At the
+  true values, censored and failed systems pull the estimates equally hard in opposite directions.
 - **Evidence:** `results/2023_estimates.csv`, `results/claims.csv`.
 - **Does a conclusion change?** The wording does. "The bias shrinks as n grows" stands.
 
@@ -95,9 +95,9 @@ Monte Carlo standard error.
 - **Where:** "Identifiability and Convergence Issues", and each "Convergence Rate" paragraph.
 - **It says:** failure to converge within the cap "is interpreted as evidence" of identifiability
   problems or flat regions.
-- **What is right:** given 5,000 iterations, all 34,000 fits in the rerun converge. The cap measures slowness. The real
-  problem is different and was not reported: for many data sets a component has **no finite estimate**,
-  because leaving it out fits as well (log-likelihood lower by less than 0.01). That happens in 44% (1.1)
+- **What is right:** given 5,000 iterations, all 34,000 fits in the rerun converge. The cap measures
+  slowness. The real problem is different and was not reported: for many data sets a component has **no
+  finite estimate**, because leaving it out fits as well (log-likelihood lower by less than 0.01). That happens in 44% (1.1)
   of data sets at p = 0.7, 21% (0.9) at p = 0.55, 7% (0.6) at p = 0.4, 10% (0.7) at n = 50 and 4% (0.5) at
   q = 0.6. It is *more* common among fits that converged (47% at p = 0.7) than among fits that hit the
   cap (25%). Without any censoring the likelihood can even be infinite. That is rare in the paper's
@@ -211,7 +211,7 @@ Monte Carlo standard error.
 ### 13. Earlier work that should be credited
 
 - **Where:** introduction and likelihood sections.
-- **What is right:** the main likelihood is not new. Miyakawa (1984) introduced estimation from incomplete
+- **What is right:** the main likelihood is not new. Miyakawa (1984) treated estimation from incomplete
   cause-of-failure data. Usher and Hodgson (1988) gave the masked-data likelihood. Guess, Usher and Hodgson
   (1991) state what the paper calls Conditions 2 and 3; the paper cites this work only for the remark that
   masking is common in industry. Lin, Usher and Guess (1993) treat exact estimation for masked data. Usher

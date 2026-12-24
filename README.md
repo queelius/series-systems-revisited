@@ -75,7 +75,7 @@ at most 0.009 for reported settings and 0.015 for the others.
 
 | Setting | BCa as in 2023 | BCa, second start | Profile likelihood | No finite estimate for some component |
 |---|---|---|---|---|
-| p = 0.1 | 0.910 / 0.940 | 0.912 / 0.946 | 0.952 / 0.946 | 0% |
+| p = 0.1 | 0.910 / 0.940 | 0.912 / 0.946 | 0.952 / 0.946 | 0 of 2,000 |
 | p = 0.4 | 0.873 / 0.923 | 0.909 / 0.946 | 0.962 / 0.958 | 7.4% (0.6) |
 | p = 0.55 | 0.841 / 0.895 | 0.914 / 0.943 | 0.967 / 0.965 | 20.8% (0.9) |
 | p = 0.7 | 0.773 / 0.823 | 0.908 / 0.935 | 0.981 / 0.962 | 44.0% (1.1) |
@@ -120,7 +120,8 @@ Every setting is in `results/rerun_coverage.csv` and `results/rerun_no_finite_es
   other counts used 2,000.
 - "BCa as in 2023" is slightly kinder than 2023 was. A refit that met an error is set aside here. In 2023 it
   cost the whole interval.
-- With 40 starts in place of 12, at most 1.2% of data sets change class for "no finite estimate"
+- With 40 starts in place of 12, at most 1.2% of data sets change class for "no finite estimate" in the
+  five settings tried
   (`results/rerun_more_starts.csv`).
 - In 67 of 110,000 cases the profile interval and a direct likelihood-ratio test at the true value disagree.
 - The likelihood is not new. See item 13 of the errata, in particular Usher (1996), whose example
