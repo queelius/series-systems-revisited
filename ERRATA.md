@@ -234,7 +234,7 @@ Monte Carlo standard error.
   (1991) state what the paper calls Conditions 2 and 3; the paper cites this work only for the remark that
   masking is common in industry. Lin, Usher and Guess (1993) treat exact estimation for masked data. Usher
   (1996) has the Weibull case with censoring and confidence intervals, and already says that a component
-  needs at least two failures with a known cause. Guo, Niu and Szidarovszky (2013) give the same likelihood,
+  needs at least two failures with a known cause. Guo, Szidarovszky and Niu (2013) give the same likelihood,
   masked causes and suspended systems included, for components of any distribution. The first three
   components of the paper's base system come from there, but the paper cites it only for the data and the
   fitted values. The 1988, 1993 and 1996 papers are in the paper's bibliography file but are never cited.
