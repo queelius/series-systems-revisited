@@ -38,8 +38,8 @@ Monte Carlo standard error.
 - **What is right:** the logged rate is 0.939 at p = 0.4 and 0.924 at q = 0.7125. The panel was drawn
   from 13 values typed into the plotting script, with a small random amount added to each value below 1.
   Ten of the 13 differ from the logged rates. All ten are higher, by 0.002 to 0.031. The same rounded
-  values are in text files beside the logs, marked "~". Nothing in the repository shows why the values
-  were typed in.
+  values are in text files beside the logs, marked "~". Nothing in the repository shows why the rough
+  values were plotted, or whether they were written down before the logs were complete.
 - **Evidence:** `original/convergence/figs.py`, `data/2023/convergence-*.md`,
   `results/2023_convergence.csv`, `figures/convergence.png`. The rerun matches the logged rates
   (`results/rerun_convergence.csv`).

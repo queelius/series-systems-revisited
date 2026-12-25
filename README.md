@@ -64,8 +64,10 @@ failed machine also contributes the summed hazard of its suspects.
 
 ## What did not
 
-- **The published convergence panel.** Ten of its 13 points are higher than the logged rates. They were typed
-  into the plotting script and rounded. Nothing in the paper's repository shows why.
+- **The published convergence panel.** It was not drawn from the simulation's log. The plotting script holds 13
+  rough values, the same ones as in three text files where they are marked "~", and adds a small random amount
+  to those below 1. Ten are higher than the logged rates, by up to 0.031, and none is lower. Nothing in the
+  paper's repository shows why the rough values were plotted, or whether they came before the logs.
 - **Coverage at p = 0.7.** The rerun is lower than the saved runs by 0.029 for shapes and 0.032 for scales,
   about three standard errors. The settings on either side, p = 0.55 and p = 0.85, agree. The cause was not
   found, and chance is not ruled out: the two halves of the rerun gave 0.804 and 0.832 for shapes, against
