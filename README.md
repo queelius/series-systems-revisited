@@ -9,7 +9,7 @@ failed.
   Right-Censored and Masked Failure Data* (2023).
   [doi:10.5281/zenodo.18615871](https://doi.org/10.5281/zenodo.18615871),
   [source](https://github.com/queelius/reliability-estimation-in-series-systems)
-- What was wrong or left out: [ERRATA.md](ERRATA.md) (a draft)
+- What was wrong or left out: [ERRATA.md](ERRATA.md)
 
 This folder holds the saved 2023 results, the scripts that made them, short scripts that recompute the
 paper's numbers from them, and a new seeded simulation that repeats the study and adds two other kinds of

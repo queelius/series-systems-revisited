@@ -1,9 +1,9 @@
-# Errata (draft for the author)
+# Errata
 
 For: *Reliability Estimation in Series Systems: Maximum Likelihood Techniques for Right-Censored and
 Masked Failure Data* (2023), [doi:10.5281/zenodo.18615871](https://doi.org/10.5281/zenodo.18615871).
 
-This is a draft. It has not been added to the paper or its Zenodo record. Section names are those of
+These corrections have not been added to the paper or its Zenodo record. Section names are those of
 `index.Rmd` in the paper's repository. "Saved" numbers come from the 2023 output in `data/2023/`.
 "Rerun" numbers come from the new simulation in `simulate/`. A value in brackets after a number is its
 Monte Carlo standard error.
