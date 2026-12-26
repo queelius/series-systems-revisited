@@ -10,6 +10,7 @@ failed.
   [doi:10.5281/zenodo.18615871](https://doi.org/10.5281/zenodo.18615871),
   [source](https://github.com/queelius/reliability-estimation-in-series-systems)
 - What was wrong or left out: [ERRATA.md](ERRATA.md)
+- The story behind it: [The Data Set No Upper Limit](https://metafunctor.com/post/2026-12-26-the-data-set-no-upper-limit/)
 
 This folder holds the saved 2023 results, the scripts that made them, short scripts that recompute the
 paper's numbers from them, and a new seeded simulation that repeats the study and adds two other kinds of
